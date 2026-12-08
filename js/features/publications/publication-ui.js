@@ -511,6 +511,9 @@
         const metaHtml = metaParts.map((p, i) => i === 0 ? p : `<span class="dot">·</span>${p}`).join('');
 
         const priceHtml = Formatters.formatPriceWithUnit(pub.price, pub.unitCode);
+        const descriptionText = Formatters.escapeHtml(
+            String(pub.description || '').replace(/\s+/g, ' ').trim().slice(0, 104)
+        );
 
         card.innerHTML = `
             <div class="product-img">
@@ -521,6 +524,7 @@
             <div class="product-info">
                 ${storeLine}
                 <h4>${Formatters.escapeHtml(pub.name || '')}</h4>
+                <p class="product-description">${descriptionText}</p>
                 <div class="product-price-row">
                     <span class="product-price">${priceHtml}</span>
                     ${scheduleChip}
@@ -785,13 +789,28 @@
         strip.style.display = 'flex';
 
         const current = AppState.activeCategoryFilter || '';
+        const categoryIcons = {
+            'Todos': 'fa-border-all',
+            'Frutas': 'fa-apple-whole',
+            'Verduras': 'fa-carrot',
+            'Antojitos': 'fa-bowl-food',
+            'Comida preparada': 'fa-utensils',
+            'Bebidas': 'fa-mug-hot',
+            'Postres': 'fa-cake-candles',
+            'Panadería': 'fa-bread-slice',
+            'Artesanías': 'fa-palette',
+            'Ropa y accesorios': 'fa-shirt',
+            'Hogar': 'fa-house',
+            'Electrónica': 'fa-plug',
+            'Mascotas': 'fa-paw'
+        };
 
         const makeChip = (label, cat) => {
             const chip = document.createElement('button');
             chip.type = 'button';
             chip.className = 'home-filter-chip' + (current === cat ? ' active' : '');
             chip.dataset.cat = cat;
-            chip.textContent = label;
+            chip.innerHTML = `<i class="fa-solid ${categoryIcons[label] || 'fa-shapes'}" aria-hidden="true"></i><span>${Formatters.escapeHtml(label)}</span>`;
             chip.setAttribute('role', 'radio');
             chip.setAttribute('aria-checked', current === cat ? 'true' : 'false');
             chip.addEventListener('click', () => onHomeFilterClick(cat));

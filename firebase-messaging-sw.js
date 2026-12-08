@@ -74,6 +74,52 @@ function _buildTarget(d) {
   return { type: 'home' };
 }
 
-/* ---------- SKIP WAITING (activación inmediata) ---------- */
-self.addEventListener('install',  () => self.skipWaiting());
-self.addEventListener('activate', (e) => e.waitUntil(self.clients.claim()));
+/* ---------- PWA SHELL · fallback controlado ---------- */
+const PIPGO_SHELL_CACHE = 'pipgo-shell-v1';
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(PIPGO_SHELL_CACHE);
+      await cache.add('/');
+    } catch (error) {
+      // La instalación del service worker no debe fallar
+      // si el shell no puede almacenarse en ese momento.
+    }
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const cacheNames = await caches.keys();
+    await Promise.all(
+      cacheNames
+        .filter((name) => name.startsWith('pipgo-shell-') && name !== PIPGO_SHELL_CACHE)
+        .map((name) => caches.delete(name))
+    );
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  const requestUrl = new URL(request.url);
+  if (requestUrl.origin !== self.location.origin) return;
+
+  event.respondWith(
+    fetch(request).catch(async () => {
+      const cached = await caches.match(request);
+      if (cached) return cached;
+
+      if (request.mode === 'navigate') {
+        const shell = await caches.match('/');
+        if (shell) return shell;
+      }
+
+      return Response.error();
+    })
+  );
+});

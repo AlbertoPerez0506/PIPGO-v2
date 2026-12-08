@@ -8,27 +8,23 @@
   "scope": "/",
   "id": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
-  "orientation": "portrait",
-  "background_color": "#2e7d32",
-  "theme_color": "#2e7d32",
-  "categories": ["shopping", "food", "lifestyle"],
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#FFF7ED",
+  "theme_color": "#F2911B",
+  "categories": [
+    "shopping",
+    "food",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/assets/android/icon_x128.png",
       "sizes": "128x128",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/android/icon_x192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/assets/android/icon_x512.png",
-      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
@@ -50,25 +46,27 @@
       "name": "Buscar productos",
       "short_name": "Buscar",
       "url": "/?view=search",
-      "icons": [ {
-      "src": "/assets/android/search.webp",
-      "sizes": "192x192",
-      "type": "image/webp",
-      "purpose": "any"
-    }
-  ]
+      "icons": [
+        {
+          "src": "/assets/android/search.webp",
+          "sizes": "192x192",
+          "type": "image/webp",
+          "purpose": "any"
+        }
+      ]
     },
     {
       "name": "Mensajes",
       "short_name": "Mensajes",
       "url": "/?view=messaging",
-      "icons": [ {
-      "src": "/assets/android/messages.webp",
-      "sizes": "192x192",
-      "type": "image/webp",
-      "purpose": "any"
-    }
-  ]
+      "icons": [
+        {
+          "src": "/assets/android/icon_x192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
     }
   ]
 }

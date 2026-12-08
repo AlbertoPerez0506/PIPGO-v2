@@ -928,6 +928,34 @@
             </div>
 
             <div class="settings-group">
+                <span class="settings-group-title">Experiencia</span>
+                <div class="settings-group-card">
+                    <div class="settings-row legal-row" id="settings-install-app" role="button" tabindex="0">
+                        <div class="s-icon tone-warm"><i class="fa-solid fa-download" aria-hidden="true"></i></div>
+                        <div class="s-text">
+                            <span class="s-label">Instalar PipGo</span>
+                            <span class="s-value">Llévala a tu celular, tablet o computadora</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right settings-arrow" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-group">
+                <span class="settings-group-title">Preferencias</span>
+                <div class="settings-group-card">
+                    <button class="settings-row settings-row-action sound-setting" id="settings-sound-toggle" type="button" role="switch" aria-checked="false">
+                        <span class="s-icon tone-warm"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></span>
+                        <span class="s-text">
+                            <span class="s-label">Sonidos de PipGo</span>
+                            <span class="s-value" id="settings-sound-value">Desactivados</span>
+                        </span>
+                        <span class="settings-switch" aria-hidden="true"><span></span></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-group">
                 <span class="settings-group-title">Legal</span>
                 <div class="settings-group-card">
                     <div class="settings-row legal-row" id="settings-open-privacy" role="button" tabindex="0">
@@ -1001,6 +1029,50 @@
         const openPrivacy = document.getElementById('settings-open-privacy');
         const openTerms = document.getElementById('settings-open-terms');
         const openAbout = document.getElementById('settings-open-about');
+        const installApp = document.getElementById('settings-install-app');
+        const soundToggle = document.getElementById('settings-sound-toggle');
+        const soundValue = document.getElementById('settings-sound-value');
+
+        const syncSoundPreference = () => {
+            const enabled = Boolean(window.SoundService && SoundService.isEnabled());
+            if (soundToggle) soundToggle.setAttribute('aria-checked', String(enabled));
+            if (soundValue) soundValue.textContent = enabled ? 'Activados' : 'Desactivados';
+        };
+        syncSoundPreference();
+
+        if (soundToggle) {
+            soundToggle.addEventListener('click', () => {
+                const enabled = !(window.SoundService && SoundService.isEnabled());
+                if (window.SoundService) SoundService.setEnabled(enabled);
+                syncSoundPreference();
+                Toast.info(enabled ? 'Sonidos activados.' : 'Sonidos desactivados.');
+            });
+        }
+
+        const launchInstall = async () => {
+            try {
+                if (window.PipGoPWA && PipGoPWA.canInstall()) {
+                    await PipGoPWA.install();
+                } else if (window.PipGoPWA && PipGoPWA.isStandalone()) {
+                    Toast.info('PipGo ya está instalada en este dispositivo.');
+                } else {
+                    Toast.info('Usa el botón de instalación de tu navegador para agregar PipGo.');
+                }
+            } catch (error) {
+                Logger.warn('No se pudo iniciar la instalación de PipGo.', error);
+                Toast.info('Abre el menú de tu navegador y selecciona Instalar aplicación.');
+            }
+        };
+
+        if (installApp) {
+            installApp.addEventListener('click', launchInstall);
+            installApp.addEventListener('keydown', (event) => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    launchInstall();
+                }
+            });
+        }
 
         const launchLegal = (tab) => {
             closeSettings();
