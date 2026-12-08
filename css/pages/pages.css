@@ -931,13 +931,15 @@
     display: flex;
     gap: 6px;
     margin: 18px var(--space-4) 0;
-    padding: 4px;
-    background: var(--surface);
+    padding: 5px;
+    background: linear-gradient(135deg, #FFFFFF 0%, #F8F5EF 100%);
     border-radius: 25px;
-    box-shadow: var(--shadow-xs);
-    border: 1px solid var(--border-soft);
+    box-shadow: 0 8px 22px rgba(166, 95, 55, 0.07);
+    border: 0;
+    outline: 0;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
 }
 
 .profile-tabs::-webkit-scrollbar { display: none; }
