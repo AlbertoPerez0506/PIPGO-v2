@@ -206,9 +206,14 @@
     font-size: var(--text-2xl);
     font-weight: var(--weight-extrabold);
     letter-spacing: -0.5px;
-    color: var(--text-primary);
+    color: var(--coffee-dark);
+    background: linear-gradient(100deg, #8A4C2A 0%, #D97F0F 56%, #238C45 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
     line-height: var(--leading-tight);
     margin: 0;
+    text-wrap: balance;
 }
 
 /* ---------- Home search trigger ---------- */
