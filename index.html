@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="format-detection" content="telephone=no">
-   <meta name="theme-color" content="#2e7d32">
+   <meta name="theme-color" content="#F2911B">
 
 <!-- PWA instalable en iOS / Android -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +37,7 @@
                base-uri 'self';
                form-action 'self';
                manifest-src 'self';">
-    <link rel="preload" as="image" href="/assets/android/bp" type="image/webp">
+    <link rel="preload" as="image" href="/assets/android/splash.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -55,9 +55,45 @@
 </head>
 <body>
 
-<div id="pipgo-splash">
-    <img src="/assets/android/splash.webp" alt="" aria-hidden="true">
+<div id="pipgo-splash" aria-label="Cargando PipGo">
+    <div class="splash-glow splash-glow-one" aria-hidden="true"></div>
+    <div class="splash-glow splash-glow-two" aria-hidden="true"></div>
+    <div class="splash-brand-lockup">
+        <div class="splash-logo-mark"><img src="/assets/android/logo_go.png" alt="" aria-hidden="true"></div>
+        <div class="splash-wordmark"><span>Pip</span><em>Go</em></div>
+        <p>Lo local, más cerca de ti</p>
+    </div>
+    <div class="splash-loader" aria-hidden="true"><span></span></div>
 </div>
+
+<section id="pipgo-onboarding" class="onboarding-overlay hidden" aria-labelledby="onboarding-title" aria-modal="true" role="dialog">
+    <div class="onboarding-card">
+        <button id="onboarding-skip" class="onboarding-skip" type="button">Saltar</button>
+        <div class="onboarding-progress" aria-hidden="true"><span class="is-active"></span><span></span><span></span></div>
+        <div class="onboarding-visual onboarding-visual-local is-visible" data-onboarding-slide="0">
+            <div class="onboarding-orbit orbit-a"></div><div class="onboarding-orbit orbit-b"></div>
+            <div class="onboarding-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+            <span class="onboarding-float float-one"><i class="fa-solid fa-store" aria-hidden="true"></i></span>
+            <span class="onboarding-float float-two"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i></span>
+        </div>
+        <div class="onboarding-visual onboarding-visual-sell" data-onboarding-slide="1">
+            <div class="onboarding-icon"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i></div>
+            <span class="onboarding-float float-one"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
+            <span class="onboarding-float float-two"><i class="fa-solid fa-chart-line" aria-hidden="true"></i></span>
+        </div>
+        <div class="onboarding-visual onboarding-visual-connect" data-onboarding-slide="2">
+            <div class="onboarding-icon"><i class="fa-solid fa-comments" aria-hidden="true"></i></div>
+            <span class="onboarding-float float-one"><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+            <span class="onboarding-float float-two"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+        </div>
+        <div class="onboarding-copy">
+            <p class="onboarding-eyebrow">Bienvenido a PipGo</p>
+            <h2 id="onboarding-title">Descubre lo que hay cerca de ti</h2>
+            <p id="onboarding-description">Encuentra productos locales, conoce a quienes los crean y compra con confianza.</p>
+        </div>
+        <button id="onboarding-next" class="btn-primary onboarding-next" type="button">Empezar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+</section>
 
 <div id="app">
     <div class="app-shell">
@@ -101,7 +137,23 @@
                         <span>Buscar frutas, verduras…</span>
                     </button>
 
-                    <div class="home-filter-chips" id="home-filter-chips" role="radiogroup" aria-label="Filtrar por categoría"></div>
+<div class="home-spotlight" aria-label="Descubre productos locales">
+                        <div class="home-spotlight-copy">
+                            <span class="home-spotlight-kicker"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Hecho cerca de ti</span>
+                            <h3>Lo local tiene<br><strong>otro sabor.</strong></h3>
+                            <p>Encuentra productos únicos de personas de tu comunidad.</p>
+                            <span class="home-spotlight-action">Explorar ahora <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="home-spotlight-art" aria-hidden="true">
+                            <span class="spotlight-sun"></span>
+                            <span class="spotlight-leaf leaf-one"></span>
+                            <span class="spotlight-leaf leaf-two"></span>
+                            <span class="spotlight-basket"><i class="fa-solid fa-basket-shopping"></i></span>
+                            <span class="spotlight-fruit fruit-one"></span><span class="spotlight-fruit fruit-two"></span><span class="spotlight-fruit fruit-three"></span>
+                        </div>
+                    </div>
+
+                                        <div class="home-filter-chips" id="home-filter-chips" role="radiogroup" aria-label="Filtrar por categoría"></div>
 
                     <button id="home-new-banner" class="home-new-banner hidden" type="button" aria-live="polite">
                         <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
@@ -110,7 +162,7 @@
                 </header>
 
                 <div class="section-header">
-                    <h3>Descubre lo que hay cerca de ti</h3>
+                    <div><span class="section-eyebrow">Para ti</span><h3>Descubre lo que hay cerca de ti</h3></div>
                     <button class="text-link" id="btn-ver-todos" type="button">Ver todos <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
                 </div>
                 <div id="products-grid" class="products-grid"></div>
@@ -1081,6 +1133,7 @@
 <script src="js/services/location-service.js"></script>
 <script src="js/services/connectivity-service.js"></script>
 <script src="js/services/haptics-service.js"></script>
+<script src="js/services/sound-service.js"></script>
 <script src="js/services/admin-service.js"></script>
 
 <!-- Mensajería + perfil público de vendedor -->
@@ -1116,6 +1169,8 @@
 <script src="js/features/legal/legal-ui.js"></script>
 
 <script src="js/features/about/about-ui.js"></script>
+<script src="js/components/pwa.js"></script>
+<script src="js/components/onboarding.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
